@@ -1,0 +1,6 @@
+# Generated monitoring reports
+reports/*.txt
+
+# Temporary files
+*.tmp
+*.log
