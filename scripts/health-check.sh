@@ -71,12 +71,12 @@ windows_disk_status=$(classify_health "$windows_disk_usage")
 # DISPLAY RESULTS
 
 echo ""
-echo "UBUNTU ROOT DISK: $root_disk_usage%"
-echo "STATUS: $root_disk_status"
+echo "CPU USAGE: $cpu_usage%"
+echo "CPU STATUS: $cpu_status"
 
 echo ""
-echo "WINDOWS C: DISK: $windows_disk_usage%"
-echo "STATUS: $windows_disk_status"
+echo "MEMORY USAGE: $memory_usage%"
+echo "MEMORY STATUS: $memory_status"
 
 echo ""
 echo "======================================"

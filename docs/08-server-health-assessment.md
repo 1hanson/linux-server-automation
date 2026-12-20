@@ -33,8 +33,8 @@ The script reads memory information from:
 
 It uses:
 
-- MemTotal: Total available system memory.
-- MemAvailable: Estimated memory available for new applications.
+- MemTotal: Total physical memory available to the system.
+- MemAvailable: Estimated memory available for new applications without swapping.
 
 Memory usage is calculated as:
 
@@ -58,8 +58,7 @@ The project uses these thresholds:
 | Resource usage | Classification |
 |---|---|
 | Below 70% | HEALTHY |
-| 70%–79% | WARNING |
-| 80%–89% | WARNING |
+| 70%–89% | WARNING |
 | 90% and above | CRITICAL |
 
 These are project-defined thresholds and can be adjusted according to operational requirements.
@@ -72,6 +71,8 @@ The script combines individual resource classifications.
 - Otherwise, if any resource is WARNING, overall status becomes WARNING.
 - If all monitored resources are HEALTHY, overall status becomes HEALTHY.
 
+The overall status reflects the most severe condition detected among the monitored resources.
+
 ## 8. Execution
 
 Run:
@@ -83,6 +84,12 @@ Run:
 ## 9. Example Assessment
 
 ```text
+CPU USAGE: 5.02%
+CPU STATUS: HEALTHY
+
+MEMORY USAGE: 59.28%
+MEMORY STATUS: HEALTHY
+
 UBUNTU ROOT DISK: 4%
 STATUS: HEALTHY
 
@@ -92,6 +99,10 @@ STATUS: CRITICAL
 OVERALL SERVER STATUS: CRITICAL
 ```
 
+Actual readings will vary depending on system activity.
+
 ## 10. Project Outcome
 
 The health assessment component provides a consolidated view of system resource conditions and identifies potentially critical resource constraints.
+
+It demonstrates how Linux system information can be collected, analyzed, classified, and presented through a Bash automation script.
