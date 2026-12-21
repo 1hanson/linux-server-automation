@@ -71,12 +71,24 @@ windows_disk_status=$(classify_health "$windows_disk_usage")
 # DISPLAY RESULTS
 
 echo ""
+echo "RESOURCE HEALTH REPORT"
+echo "--------------------------------------"
+
+echo ""
 echo "CPU USAGE: $cpu_usage%"
 echo "CPU STATUS: $cpu_status"
 
 echo ""
 echo "MEMORY USAGE: $memory_usage%"
 echo "MEMORY STATUS: $memory_status"
+
+echo ""
+echo "UBUNTU ROOT DISK USAGE: $root_disk_usage%"
+echo "UBUNTU ROOT DISK STATUS: $root_disk_status"
+
+echo ""
+echo "WINDOWS DISK USAGE: $windows_disk_usage%"
+echo "WINDOWS DISK STATUS: $windows_disk_status"
 
 echo ""
 echo "======================================"

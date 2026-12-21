@@ -1,6 +1,20 @@
+# Compiled binaries
+linux-monitor
+*.exe
+*.test
+*.out
+
 # Generated monitoring reports
 reports/*.txt
+
+# Generated logs
+logs/*
+!logs/.gitkeep
 
 # Temporary files
 *.tmp
 *.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,14 +1,16 @@
 # Linux Server Automation
 
-A Bash-based Linux server monitoring and health assessment toolkit designed to collect system information, monitor resource utilization, inspect processes and logs, and generate consolidated server health reports.
+A Linux server monitoring and automation toolkit built with **Bash and Go**. It collects system information, monitors CPU, memory and disk utilization, inspects processes and logs, assesses server health, and generates consolidated monitoring reports.
+
+The project combines practical Linux system administration with Go application development.
 
 ## Project Overview
 
-Linux Server Automation is a practical system administration project that demonstrates how Bash scripting can automate common Linux monitoring tasks.
+Linux Server Automation automates common Linux server monitoring tasks using Bash scripts and a Go command-line interface.
 
-The toolkit collects information from Linux system utilities and virtual filesystems, analyzes resource utilization, identifies potential resource constraints, and generates timestamped monitoring reports.
+The Bash scripts collect and analyze system information using native Linux utilities. A Go CLI provides a centralized interface for executing individual monitoring components or running the complete monitoring suite.
 
-The project was developed and tested in Ubuntu running under Windows Subsystem for Linux (WSL2).
+The project was developed and tested on Ubuntu running under Windows Subsystem for Linux (WSL2).
 
 ## Features
 
@@ -20,15 +22,14 @@ The project was developed and tested in Ubuntu running under Windows Subsystem f
 - System uptime
 
 ### 2. CPU Monitoring
-- CPU core information
+- Available CPU cores
+- CPU model and architecture
 - CPU utilization
-- CPU architecture and model
 - System load averages
 
 ### 3. Memory Monitoring
 - Total memory
-- Used memory
-- Available memory
+- Used and available memory
 - Memory utilization percentage
 - Swap utilization
 
@@ -53,17 +54,25 @@ The project was developed and tested in Ubuntu running under Windows Subsystem f
 
 Note: Error and warning counts are keyword-based matches, not confirmed incident counts.
 
-### 7. Centralized Monitoring
-- Executes all monitoring components
-- Tracks successful and failed executions
-- Generates timestamped reports
-- Saves reports in the `reports/` directory
-
-### 8. Server Health Assessment
+### 7. Server Health Assessment
 - CPU health classification
 - Memory health classification
 - Disk health classification
 - Overall server health status
+
+### 8. Go Command-Line Interface
+- Centralized monitoring commands
+- Bash script execution through Go
+- Automatic script path resolution
+- Command validation
+- Execution error handling
+- Application version information
+
+### 9. Centralized Monitoring
+- Executes all monitoring components
+- Tracks successful and failed executions
+- Generates timestamped reports
+- Stores reports in the `reports/` directory
 
 ## Project Structure
 
@@ -72,9 +81,12 @@ linux-server-automation/
 │
 ├── cmd/
 │   └── monitor/
+│       └── main.go
 │
 ├── internal/
 │   └── monitor/
+│       ├── monitor.go
+│       └── monitor_test.go
 │
 ├── scripts/
 │   ├── system-info.sh
@@ -87,9 +99,6 @@ linux-server-automation/
 │   ├── monitor.sh
 │   └── health-check.sh
 │
-├── logs/
-├── reports/
-│
 ├── docs/
 │   ├── 01-system-information.md
 │   ├── 02-process-monitoring.md
@@ -100,16 +109,18 @@ linux-server-automation/
 │   ├── 07-centralized-monitoring.md
 │   └── 08-server-health-assessment.md
 │
-├── .gitignore
-└── README.md
+├── logs/
+├── reports/
+├── go.mod
+├── README.md
+└── .gitignore
 ```
 
 ## Requirements
 
-The project requires:
-
-- Linux environment
+- Linux environment or WSL2
 - Bash
+- Go
 - `awk`
 - `df`
 - `free`
@@ -125,7 +136,7 @@ The project requires:
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/1hanson/linux-server-automation.git
 ```
 
 Enter the project directory:
@@ -134,15 +145,78 @@ Enter the project directory:
 cd linux-server-automation
 ```
 
-Give the scripts execution permissions:
+Make the Bash scripts executable:
 
 ```bash
 chmod +x scripts/*.sh
 ```
 
+Build the Go CLI:
+
+```bash
+go build -o linux-monitor ./cmd/monitor
+```
+
 ## Usage
 
-Run individual monitoring components:
+The Go CLI is the primary interface for running monitoring operations.
+
+### Available Commands
+
+| Command | Description |
+|---|---|
+| `system` | Display system information |
+| `cpu` | Monitor CPU utilization |
+| `memory` | Monitor memory utilization |
+| `disk` | Monitor disk usage |
+| `processes` | Monitor running processes |
+| `logs` | Analyze system logs |
+| `health` | Assess server health |
+| `all` | Run all monitoring components |
+| `help` | Display available commands |
+| `version` | Display application version |
+
+### Examples
+
+Display application version:
+
+```bash
+./linux-monitor version
+```
+
+Monitor CPU:
+
+```bash
+./linux-monitor cpu
+```
+
+Monitor memory:
+
+```bash
+./linux-monitor memory
+```
+
+Assess server health:
+
+```bash
+./linux-monitor health
+```
+
+Run the complete monitoring suite:
+
+```bash
+./linux-monitor all
+```
+
+Display available commands:
+
+```bash
+./linux-monitor help
+```
+
+### Running Individual Bash Scripts
+
+The monitoring scripts can also be executed independently:
 
 ```bash
 ./scripts/system-info.sh
@@ -154,19 +228,15 @@ Run individual monitoring components:
 ./scripts/health-check.sh
 ```
 
-Run the complete monitoring system:
+## Reports
 
-```bash
-./scripts/monitor.sh
-```
-
-Generated reports are stored in:
+Generated monitoring reports are stored in:
 
 ```text
 reports/
 ```
 
-Each report includes a timestamp in its filename.
+Reports include timestamps in their filenames, allowing monitoring results from different executions to be retained and reviewed.
 
 ## Health Classification
 
@@ -180,21 +250,46 @@ The project uses the following resource utilization thresholds:
 
 These thresholds are configurable and intended for this project's monitoring demonstration.
 
-## Technologies and Linux Concepts
+## Testing
 
+Run the Go unit tests:
+
+```bash
+go test -v ./...
+```
+
+Run static analysis:
+
+```bash
+go vet ./...
+```
+
+Build the application:
+
+```bash
+go build -o linux-monitor ./cmd/monitor
+```
+
+The monitoring commands can also be tested individually using the CLI.
+
+## Technologies and Concepts
+
+- Go
 - Bash scripting
 - Linux command-line utilities
-- Process management
+- Linux process management
 - CPU and memory monitoring
 - Filesystem monitoring
 - Linux virtual filesystems (`/proc`)
 - System log analysis
+- Error handling
+- Unit testing
 - Git and GitHub
 - Linux system administration
 
 ## Current Limitations
 
-- Designed and tested primarily in Ubuntu on WSL2.
+- Developed and tested primarily in Ubuntu on WSL2.
 - Monitoring reports are generated locally.
 - Alerts are displayed in terminal output rather than sent through email or messaging services.
 - Monitoring is currently executed manually; scheduled monitoring is not yet implemented.
@@ -202,12 +297,12 @@ These thresholds are configurable and intended for this project's monitoring dem
 
 ## Future Improvements
 
-- Integrate the monitoring system with a Go command-line application.
-- Add automated monitoring through cron or systemd timers.
-- Implement email or messaging alerts.
-- Improve log analysis using structured log priorities.
-- Add historical resource usage tracking.
-- Support additional Linux distributions.
+- Automated monitoring through cron or systemd timers.
+- Email or messaging alerts.
+- Historical resource usage tracking.
+- Structured log analysis.
+- Support for additional Linux distributions.
+- Remote server monitoring.
 
 ## Author
 
@@ -217,4 +312,4 @@ Linux System Administration | Bash Scripting | Go Development | Cloud Engineerin
 
 ## Project Status
 
-Core Bash monitoring components implemented, documented, tested, and version-controlled.
+Core Bash monitoring components and Go CLI implemented, documented, and tested.
